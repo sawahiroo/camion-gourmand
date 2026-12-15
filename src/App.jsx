@@ -2,8 +2,8 @@ import { menu, NOM, SLOGAN } from "./data/menu.js";
 import { CATEGORIES } from "./utils/menu.js";
 import Entete from "./components/Entete.jsx";
 import SectionMenu from "./components/SectionMenu.jsx";
-import {useState} from "react";
-
+import { useState } from "react";
+import CartePlat from "./components/CartePlat.jsx";
 function App() {
     const [afficherVege, setAfficherVege] = useState(false);
     const [afficherEpui, setAfficherEpui] = useState(false);
@@ -50,6 +50,11 @@ function App() {
                     );
                 })
             )}
+
+        {menu.map((p) => (
+        p.categorie === "plat" ?  <CartePlat plat = {p} />  : null  
+      ))}
+
         </main>
     );
 }
