@@ -1,13 +1,12 @@
+import { useState } from "react";
 import { menu, NOM, SLOGAN } from "./data/menu.js";
 import { CATEGORIES } from "./utils/menu.js";
 import Entete from "./components/Entete.jsx";
 import SectionMenu from "./components/SectionMenu.jsx";
-import { useState } from "react";
-import CartePlat from "./components/CartePlat.jsx";
+
 function App() {
     const [afficherVege, setAfficherVege] = useState(false);
     const [afficherEpui, setAfficherEpui] = useState(false);
-
     const [recherche, setRecherche] = useState("");
     const termeRecherche = recherche.trim().toLowerCase();
 
@@ -32,10 +31,10 @@ function App() {
                     value={recherche}
                     onChange={(e) => setRecherche(e.target.value)}
                 />
-                <button onClick={() => setAfficherVege(!afficherVege)}>
+                <button type="button" onClick={() => setAfficherVege(!afficherVege)}>
                     {afficherVege ? "Voir tout le menu" : "Végétarien uniquement"}
                 </button>
-                <button onClick={() => setAfficherEpui(!afficherEpui)}>
+                <button type="button" onClick={() => setAfficherEpui(!afficherEpui)}>
                     {afficherEpui ? "Masquer les plats épuisés" : "Afficher les plats épuisés"}
                 </button>
             </div>
@@ -46,15 +45,10 @@ function App() {
                     const platsDeLaCategorie = platsFiltres.filter((p) => p.categorie === id);
                     if (platsDeLaCategorie.length === 0) return null;
                     return (
-                        <SectionMenu key={id} titre={titre} plats={platsDeLaCategorie}/>
+                        <SectionMenu key={id} titre={titre} plats={platsDeLaCategorie} />
                     );
                 })
             )}
-
-        {menu.map((p) => (
-        p.categorie === "plat" ?  <CartePlat plat = {p} />  : null  
-      ))}
-
         </main>
     );
 }
